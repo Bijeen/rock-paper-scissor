@@ -1,0 +1,121 @@
+* {
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: black;
+    font-family: sans-serif;
+    color: white;
+}
+
+.title {
+    text-align: center;
+    padding: 15px 20px;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+#rps{
+    text-align: center;
+    padding: 50px 5px;
+}
+
+.move-button {
+    background: transparent;
+    border: none;         /* remove default button border */
+    display: flex;
+    flex-wrap: nowrap;
+    display: table-row;
+    justify-content: center;
+    align-items: center;
+    height: 120px;
+    width: 120px;
+    margin: 10px;
+    border: 2px solid orangered;
+    border-radius: 50px;
+}
+.move-button img {
+    height: 100px;
+    width: 100px;
+   border-radius: 10px;
+}
+#display{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 5px;
+    justify-content: center;
+    gap: 20px;
+    border: 2px solid orange;
+    border-radius: 50px;
+    color: yellow;
+}
+#see{
+    display: flex;
+    gap: 50px;
+}
+#win{
+  text-transform: uppercase;
+  font-weight: bolder;
+  font-size: large;
+}
+#green{
+    color: green;
+    font-weight: bold;
+    font-size: large;
+}
+#red{
+    color:red;
+    font-weight: bold;
+    font-size: large;
+}
+#blue{
+    color: blue;
+    font-weight: bold;
+    font-size: large;
+}
+#sco{
+    padding: 20px 5px;
+    display: flex;
+  justify-content: center;
+  gap: 100px;
+}
+#restart button{
+    padding: 10px 20px;
+    font-size: large;
+    font-weight: bold;
+    color: orange;
+    background-color: black;
+    border-radius: 10px;
+    border: 2px solid orange;
+    box-shadow: 1px 1px 7px inset yellow;
+}
+#restart {
+    display: flex;
+  justify-content: center;
+  padding: 30px 5px;
+}
+ @media (max-width:450px) {
+    .move-button {
+    background: transparent;
+    border: none;         /* remove default button border */
+    display: flex;
+    flex-wrap: nowrap;
+    display: table-row;
+    justify-content: center;
+    align-items: center;
+    height: 80px;
+    width: 80px;
+    margin: 10px;
+    border: 2px solid orangered;
+    border-radius: 40px;
+}
+.move-button img {
+    height: 60px;
+    width: 60px;
+   border-radius: 10px;
+}
+   }

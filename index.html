@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>rock,paper,scissor</title>
+    <link rel="website icon"type="png" href="rock-paper-scissors.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="but">
+        <p class="title">
+            Rock,paper and scissor !
+        </p>
+        <div id="rps">
+            <button onclick="playgame('rock')" class="move-button"><img src="rock.png" alt=""></button>
+            <button onclick="playgame('paper')" class="move-button"><img src="paper.png" alt=""></button>
+            <button onclick="playgame('scissor')" class="move-button"><img src="scissor.png" alt=""></button>
+        </div>
+
+        <div id="display">
+            <div id="see">
+                <p id="playerchoice"></p>
+                <p id="AIchoice"></p>
+            </div>
+            <div id="win">
+                <p id="message"></p>
+            </div>
+        </div>
+
+
+       <div id="sco">
+         <div id="green">
+            <p>win:<span class="win"> 0</span></p>
+        </div>
+        <div id="red">
+            <p>lose:<span class="lose"> 0</span></p>
+        </div>
+        <div id="blue">
+            <p>Tie:<span class="tie"> 0</span></p>
+        </div>
+       </div>
+        <div id="restart"><button onclick="restartgame()">RESTART</button></div>
+    </div>
+
+    <script>
+        let score = JSON.parse(localStorage.getItem('score')) || {
+            win: 0,
+            lose: 0,
+            tie: 0
+        };
+        document.querySelector('.win').textContent = score.win;
+        document.querySelector('.lose').textContent = score.lose;
+        document.querySelector('.tie').textContent = score.tie;
+
+
+        function playgame(playermove) {
+            const computerMove = pickComputerMove();
+            let result = '';
+
+            if (playermove === 'scissor') {
+                if (computerMove === 'rock') {
+                    result = 'you lose.';
+                    score.lose++;
+                }
+                else if (computerMove === 'paper') {
+                    result = 'you win.';
+                    score.win++;
+                }
+                else if (computerMove === 'scissor') {
+                    result = 'tie.';
+                    score.tie++;
+                }
+            }
+
+            if (playermove === 'paper') {
+                if (computerMove === 'rock') {
+                    result = 'you win.';
+                    score.win++;
+                }
+                else if (computerMove === 'paper') {
+                    result = 'tie.';
+                    score.tie++;
+                }
+                else if (computerMove === 'scissor') {
+                    result = 'you lose.';
+                    score.lose++;
+                }
+            }
+
+            if (playermove === 'rock') {
+                if (computerMove === 'rock') {
+                    result = 'tie.';
+                    score.tie++;
+                }
+                else if (computerMove === 'paper') {
+                    result = 'you lose.';
+                    score.lose++;
+                }
+                else if (computerMove === 'scissor') {
+                    result = 'you win.';
+                    score.win++;
+                }
+            }
+            document.querySelector('.win').textContent = score.win;
+            document.querySelector('.lose').textContent = score.lose;
+            document.querySelector('.tie').textContent = score.tie;
+            // alert(`you picked ${playermove}. AI picked ${computerMove}. ${result}`)
+
+            // document.getElementById("playerchoice").textContent = "You chose: " +  playermove;
+            // document.getElementById("AIchoice").textContent = "AI chose: " + computerMove;
+            // document.getElementById("message").textContent = result;
+            document.getElementById("playerchoice").innerHTML = "You chose: <img src='" + playermove + ".png' height='60'>";
+            document.getElementById("AIchoice").innerHTML = "AI chose: <img src='" + computerMove + ".png' height='60'>";
+            // document.getElementById("message").textContent = result;
+            const messageEl = document.getElementById("message");
+            messageEl.textContent = result;
+
+            if (result === 'you win.') {
+                messageEl.style.color = "green";
+            } else if (result === 'you lose.') {
+                messageEl.style.color = "red";
+            } else if (result === 'tie.') {
+                messageEl.style.color = "blue";
+            }
+
+        }
+
+
+
+        // if(playermove === pickComputerMove){
+
+        //     document.getElementById("massage").textContent ="its a tie";
+
+        // }
+        function pickComputerMove() {
+            const randomNumber = Math.random();
+
+            let computerMove = '';
+
+            if (randomNumber >= 0 && randomNumber < 1 / 3) {
+                computerMove = 'rock';
+            }
+            else if (randomNumber >= 1 / 3 && randomNumber < 2 / 3) {
+                computerMove = 'paper';
+            }
+            else if (randomNumber >= 2 / 3 && randomNumber < 1) {
+                computerMove = 'scissor';
+            }
+            return computerMove;
+        }
+        function restartgame() {
+            score = { win: 0, lose: 0, tie: 0 };
+            localStorage.removeItem('score');
+
+            document.getElementById("playerchoice").textContent = "You chose: " + 0;
+            document.getElementById("AIchoice").textContent = "AI chose: " + 0;
+            document.getElementById("message").textContent = "NO result: " + 0;;
+
+            document.querySelector('.win').textContent = 0;
+            document.querySelector('.lose').textContent = 0;
+            document.querySelector('.tie').textContent = 0;
+
+            alert("Game Restarted!");
+        }
+    </script>
+</body>
+
+</html>
